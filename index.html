@@ -1,9 +1,159 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apps</title>
-<style>body{margin:0;background:#151a33;color:#e0e0f0;font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px}h1{color:#f0c040}a{color:#7af0a0}li{margin:6px 0}</style></head>
-<body><main><h1>Apps</h1>
-<ul>
-  <li><a href="viking-run/">Viking Run</a> — <a href="viking-run/privacy.html">Privacy</a> · <a href="viking-run/terms.html">Terms</a></li>
-  <li><a href="phase-pro-10/">Phase Pro 10</a> — <a href="phase-pro-10/support.html">Support</a> · <a href="phase-pro-10/privacy.html">Privacy</a> · <a href="phase-pro-10/terms.html">Terms</a></li>
-</ul>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martelotte — App documents</title>
+<meta name="description" content="Support, privacy policy and terms of use for Martelotte apps on the App Store and Google Play. Official website: martelotte.com">
+<style>
+  :root { --bg: #11152b; --fg: #e6e8f4; --mute: #9aa1c2; --line: #2a3054; --gold: #f0c040; --green: #7af0a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 880px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: inherit; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; text-decoration: none; }
+  .brand span { color: var(--gold); }
+
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 14px; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--mute); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px 0; list-style: none; background: #181d3a; border: 1px solid var(--line); border-radius: 12px; min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.4); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li a { display: block; padding: 7px 16px; text-decoration: none; font-size: 14px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: rgba(255,255,255,.04); }
+  .lang li a.on { color: var(--gold); }
+
+  .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--mute); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 20px; font-weight: 700; }
+  h1 a { color: var(--gold); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  h1 a:hover { border-color: var(--gold); }
+  .lead { color: var(--mute); font-size: 18px; max-width: 620px; margin: 0; }
+
+  .apps { margin: 0; padding: 0; list-style: none; }
+  .app { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .app h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .app h2 a { text-decoration: none; }
+  .app h2 a:hover { color: var(--gold); }
+  .stores { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+  .stores span + span::before { content: "·"; margin: 0 8px; color: var(--line); }
+  .docs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .docs a { text-decoration: none; font-size: 14px; color: var(--green); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; transition: border-color .2s, background .2s; }
+  .docs a:hover { border-color: var(--green); background: rgba(122,240,160,.06); }
+
+  footer { padding-top: 28px; color: var(--mute); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  footer a { color: var(--fg); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 0 36px; }
+    .app { grid-template-columns: 1fr; }
+    .docs { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="https://martelotte.com">Martelotte<span>.</span></a>
+    <div class="lang">
+      <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+      <ul id="langMenu" role="menu">
+        <li><a href="#en" data-l="en">English</a></li>
+        <li><a href="#pt" data-l="pt">Português</a></li>
+        <li><a href="#de" data-l="de">Deutsch</a></li>
+        <li><a href="#fr" data-l="fr">Français</a></li>
+        <li><a href="#es" data-l="es">Español</a></li>
+        <li><a href="#it" data-l="it">Italiano</a></li>
+        <li><a href="#zh" data-l="zh">中文</a></li>
+        <li><a href="#ja" data-l="ja">日本語</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow" data-i="eyebrow">App documents</p>
+    <h1><span data-i="official">My official website is</span> <a href="https://martelotte.com">martelotte.com</a></h1>
+    <p class="lead" data-i="lead">Below are the documents (support, privacy policy and terms of use) for my apps published on the App Store and Google Play.</p>
+  </section>
+
+  <ul class="apps">
+    <li class="app">
+      <div>
+        <h2><a href="phase-pro-10/">Phase Pro 10</a></h2>
+        <p class="stores"><span>App Store</span></p>
+      </div>
+      <nav class="docs">
+        <a href="phase-pro-10/support.html" data-i="support">Support</a>
+        <a href="phase-pro-10/privacy.html" data-i="privacy">Privacy Policy</a>
+        <a href="phase-pro-10/terms.html" data-i="terms">Terms of Use</a>
+      </nav>
+    </li>
+    <li class="app">
+      <div>
+        <h2><a href="viking-run/">Viking Run</a></h2>
+        <p class="stores"><span>App Store</span><span>Google Play</span></p>
+      </div>
+      <nav class="docs">
+        <a href="viking-run/support.html" data-i="support">Support</a>
+        <a href="viking-run/privacy.html" data-i="privacy">Privacy Policy</a>
+        <a href="viking-run/terms.html" data-i="terms">Terms of Use</a>
+      </nav>
+    </li>
+  </ul>
+
+  <footer>
+    <span><span data-i="contact">Contact</span>: <a href="mailto:martelotte@icloud.com">martelotte@icloud.com</a></span>
+    <span>© Martelotte</span>
+  </footer>
+</main>
+<script>
+  // Inglês é o padrão; o idioma escolhido fica no link (#pt) e é lembrado no aparelho.
+  var T = {
+    en: { name: "English", eyebrow: "App documents", official: "My official website is", lead: "Below are the documents (support, privacy policy and terms of use) for my apps published on the App Store and Google Play.", support: "Support", privacy: "Privacy Policy", terms: "Terms of Use", contact: "Contact" },
+    pt: { name: "Português", eyebrow: "Documentos dos apps", official: "Meu site oficial é", lead: "Abaixo estão os documentos (suporte, política de privacidade e termos de uso) dos meus apps publicados na App Store e no Google Play.", support: "Suporte", privacy: "Política de Privacidade", terms: "Termos de Uso", contact: "Contato" },
+    de: { name: "Deutsch", eyebrow: "App-Dokumente", official: "Meine offizielle Website ist", lead: "Hier findest du die Dokumente (Support, Datenschutzerklärung und Nutzungsbedingungen) meiner Apps im App Store und bei Google Play.", support: "Support", privacy: "Datenschutzerklärung", terms: "Nutzungsbedingungen", contact: "Kontakt" },
+    fr: { name: "Français", eyebrow: "Documents des apps", official: "Mon site officiel est", lead: "Vous trouverez ci-dessous les documents (assistance, politique de confidentialité et conditions d’utilisation) de mes apps publiées sur l’App Store et Google Play.", support: "Assistance", privacy: "Politique de confidentialité", terms: "Conditions d’utilisation", contact: "Contact" },
+    es: { name: "Español", eyebrow: "Documentos de las apps", official: "Mi sitio oficial es", lead: "Aquí están los documentos (soporte, política de privacidad y términos de uso) de mis apps publicadas en el App Store y Google Play.", support: "Soporte", privacy: "Política de privacidad", terms: "Términos de uso", contact: "Contacto" },
+    it: { name: "Italiano", eyebrow: "Documenti delle app", official: "Il mio sito ufficiale è", lead: "Qui sotto trovi i documenti (assistenza, informativa sulla privacy e termini di utilizzo) delle mie app pubblicate su App Store e Google Play.", support: "Assistenza", privacy: "Informativa sulla privacy", terms: "Termini di utilizzo", contact: "Contatti" },
+    zh: { name: "中文", eyebrow: "应用文档", official: "我的官方网站是", lead: "以下是我在 App Store 和 Google Play 上发布的应用的相关文档（支持、隐私政策和使用条款）。", support: "支持", privacy: "隐私政策", terms: "使用条款", contact: "联系方式" },
+    ja: { name: "日本語", eyebrow: "アプリの資料", official: "公式サイトは", lead: "App Store と Google Play で公開している私のアプリの資料（サポート、プライバシーポリシー、利用規約）は以下のとおりです。", support: "サポート", privacy: "プライバシーポリシー", terms: "利用規約", contact: "お問い合わせ" }
+  };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
+
+  function pick() {
+    var h = location.hash.slice(1);
+    if (T[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (T[s]) return s; } catch (e) {}
+    return 'en';
+  }
+  function apply(l) {
+    var t = T[l];
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+    document.querySelectorAll('[data-i]').forEach(function (el) { el.textContent = t[el.dataset.i]; });
+    // Os links dos documentos abrem já no idioma escolhido.
+    document.querySelectorAll('.apps a').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('#')[0] + '#' + l);
+    });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = t.name;
+    document.title = 'Martelotte — ' + t.eyebrow;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    try { history.replaceState(null, '', a.dataset.l === 'en' ? location.pathname : '#' + a.dataset.l); } catch (err) {}
+    apply(a.dataset.l); toggle(false);
+  });
+  window.addEventListener('hashchange', function () { apply(pick()); });
+  apply(pick());
+</script>
+</body>
+</html>
