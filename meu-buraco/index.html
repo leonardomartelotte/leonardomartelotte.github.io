@@ -17,7 +17,8 @@
   .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
   .store { display: inline-block; background: #2a6a48; border: 2px solid #d8c8a8; color: #fff; text-decoration: none; padding: 8px 16px; font-weight: 600; }
   ul { padding-left: 20px; } li { margin: 4px 0; }
-  p a, .other a { color: #7af0a0; }
+  p a, li a, .other a { color: #7af0a0; }
+  .fine { color: #8890b0; font-size: 13px; margin-top: 32px; }
   section { display: none; }
   section.on, .nojs section { display: block; margin-bottom: 48px; }
 </style>
@@ -50,6 +51,7 @@
     document.documentElement.lang = l;
     document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
     document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.title = document.querySelector('section.on h1').textContent;
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show);
