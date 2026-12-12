@@ -5,22 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumo Soccer — Support</title>
 <style>
-  body { margin: 0; background: #151a33; color: #e0e0f0; font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  nav a { color: #c8d4f0; text-decoration: none; border: 2px solid #5a4a70; padding: 4px 10px; font-size: 14px; }
-  nav a.on { background: #2a6a48; border-color: #d8c8a8; color: #fff; }
-  h1 { color: #f0c040; font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
-  h2 { color: #f0c040; font-size: 18px; margin: 24px 0 4px; }
-  ul { padding-left: 20px; } li { margin: 4px 0; }
-  p a, li a, .other a { color: #7af0a0; }
-  section { display: none; }
+  :root { --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #e6e6e6; --mute: #8c8c8c; --yellow: #ffd60a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", "PingFang SC", "Hiragino Sans", monospace; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: #000; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 22px 0; margin-bottom: 40px; border-bottom: 1px dashed var(--line); }
+  .brand { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; text-decoration: none; color: var(--fg); }
+  .brand span { color: var(--yellow); }
+  .brand:hover { color: var(--yellow); }
+  .brand:hover span { color: var(--fg); }
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.6); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li { margin: 0; padding: 0; }
+  .lang li::before { content: none; }
+  .lang li a { display: block; padding: 6px 14px; text-decoration: none; font-size: 13px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: #1e1e1e; }
+  .lang li a.on { color: var(--yellow); }
+  .lang li a.on::before { content: "> "; }
+  h1 { color: var(--fg); font-size: clamp(24px, 5vw, 34px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 700; }
+  h1::before { content: "> "; color: var(--yellow); }
+  h2 { color: var(--yellow); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 36px 0 8px; font-weight: 700; }
+  h2::before { content: "## "; color: var(--mute); }
+  .tag { color: var(--mute); font-size: 16px; margin: 0 0 8px; }
+  .date { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; }
+  .store { display: inline-block; line-height: 0; transition: transform .15s, opacity .15s; }
+  .store:hover { transform: translateY(-2px); opacity: .9; }
+  .store img { height: 44px; width: auto; display: block; }
+  .store img[src$=".png"] { height: 64px; margin: -10px -10px; }
+  b { color: #fff; }
+  ul { padding-left: 0; list-style: none; } li { margin: 6px 0; padding-left: 22px; position: relative; }
+  li::before { content: "-"; position: absolute; left: 4px; color: var(--yellow); }
+  a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #000; background: var(--yellow); text-decoration: none; }
+  .brand:hover, .lang a:hover, .store:hover { background: transparent; }
+  .other { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .other a { text-decoration: none; }
+  .fine { color: var(--mute); font-size: 12px; margin-top: 32px; }
+  section { display: none; scroll-margin-top: 120px; }
   section.on, .nojs section { display: block; margin-bottom: 48px; }
 </style>
 </head>
 <body class="nojs">
 <main>
-<nav><a href="#pt" data-l="pt">PORTUGUÊS</a><a href="#en" data-l="en">ENGLISH</a><a href="#de" data-l="de">DEUTSCH</a><a href="#fr" data-l="fr">FRANÇAIS</a><a href="#es" data-l="es">ESPAÑOL</a><a href="#it" data-l="it">ITALIANO</a><a href="#zh" data-l="zh">中文</a><a href="#ja" data-l="ja">日本語</a></nav>
+<header>
+  <a class="brand" href="../">Martelotte<span>.</span></a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+    <ul id="langMenu" role="menu">
+      <li><a href="#en" data-l="en">English</a></li>
+      <li><a href="#pt" data-l="pt">Português</a></li>
+      <li><a href="#de" data-l="de">Deutsch</a></li>
+      <li><a href="#fr" data-l="fr">Français</a></li>
+      <li><a href="#es" data-l="es">Español</a></li>
+      <li><a href="#it" data-l="it">Italiano</a></li>
+      <li><a href="#zh" data-l="zh">中文</a></li>
+      <li><a href="#ja" data-l="ja">日本語</a></li>
+    </ul>
+  </div>
+</header>
 <section id="pt" lang="pt"><h1>Sumo Soccer — Suporte</h1><h2>Contato</h2><p>Dúvidas, problemas ou sugestões: escreva para <a href="mailto:martelotte@icloud.com">martelotte@icloud.com</a>. Costumamos responder em poucos dias.</p><h2>Como jogar</h2><p>Mova seu lutador com o joystick e use os três botões: Trombada (segure para carregar e solte para disparar), Barrigada e Pulo. Faça mais gols que o adversário em 3 minutos. Quem cai para fora do ringue fica alguns segundos fora do jogo.</p><h2>Jogar online</h2><p>O modo online usa o Game Center. Entre no Game Center nos Ajustes do iPhone e, no jogo, convide amigos ou procure adversários. Vagas vazias são preenchidas por bots.</p><h2>Jogar com iPhones por perto</h2><p>No modo local, os iPhones se conectam diretamente, sem internet nem rede Wi-Fi. Mantenha os aparelhos próximos e permita o acesso à rede local se o iPhone pedir (Ajustes › Privacidade e Segurança › Rede Local).</p><h2>Meu apelido ou foto não aparecem</h2><p>O jogo usa o apelido e a foto da sua conta do Game Center. Para mudá-los, abra o Game Center nos Ajustes do iPhone.</p><h2>Idiomas</h2><p>O jogo está em português e inglês e segue o idioma do aparelho.</p><p class="other"><a href="privacy.html#pt">Política de Privacidade →</a> &nbsp; <a href="terms.html#pt">Termos de Uso →</a> &nbsp; <a href="./#pt">Sobre o app →</a></p></section>
 <section id="en" lang="en"><h1>Sumo Soccer — Support</h1><h2>Contact</h2><p>Questions, problems or suggestions: write to <a href="mailto:martelotte@icloud.com">martelotte@icloud.com</a>. We usually reply within a few days.</p><h2>How to play</h2><p>Move your wrestler with the joystick and use the three buttons: Charge (hold to power up, release to burst forward), Belly bump and Jump. Score more goals than your opponents in 3 minutes. Whoever falls out of the ring is out of play for a few seconds.</p><h2>Playing online</h2><p>Online mode uses Game Center. Sign in to Game Center in your iPhone’s Settings, then invite friends or find opponents in the game. Empty spots are filled by bots.</p><h2>Playing with iPhones nearby</h2><p>In local mode, iPhones connect directly, with no internet or Wi-Fi network. Keep the devices close together and allow local network access if your iPhone asks (Settings › Privacy & Security › Local Network).</p><h2>My nickname or photo doesn’t show</h2><p>The game uses the nickname and photo of your Game Center account. To change them, open Game Center in your iPhone’s Settings.</p><h2>Languages</h2><p>The game is in Portuguese and English and follows your device’s language.</p><p class="other"><a href="privacy.html#en">Privacy Policy →</a> &nbsp; <a href="terms.html#en">Terms of Use →</a> &nbsp; <a href="./#en">About the app →</a></p></section>
 <section id="de" lang="de"><h1>Sumo Soccer — Support</h1><h2>Kontakt</h2><p>Fragen, Probleme oder Vorschläge: Schreib an <a href="mailto:martelotte@icloud.com">martelotte@icloud.com</a>. Wir antworten meist innerhalb weniger Tage.</p><h2>So wird gespielt</h2><p>Bewege deinen Ringer mit dem Joystick und nutze die drei Tasten: Rammstoß (halten zum Aufladen, loslassen zum Losstürmen), Bauchstoß und Sprung. Schieß in 3 Minuten mehr Tore als der Gegner. Wer aus dem Ring fällt, ist ein paar Sekunden aus dem Spiel.</p><h2>Online spielen</h2><p>Der Onlinemodus nutzt Game Center. Melde dich in den iPhone-Einstellungen bei Game Center an und lade dann im Spiel Freunde ein oder suche Gegner. Freie Plätze übernehmen Bots.</p><h2>Mit iPhones in der Nähe spielen</h2><p>Im lokalen Modus verbinden sich die iPhones direkt, ohne Internet und ohne WLAN. Halte die Geräte nah beieinander und erlaube den Zugriff auf das lokale Netzwerk, wenn dein iPhone danach fragt (Einstellungen › Datenschutz & Sicherheit › Lokales Netzwerk).</p><h2>Mein Spitzname oder Foto fehlt</h2><p>Das Spiel verwendet Spitzname und Foto deines Game-Center-Kontos. Ändern kannst du sie in den iPhone-Einstellungen unter Game Center.</p><h2>Sprachen</h2><p>Das Spiel ist auf Portugiesisch und Englisch und folgt der Sprache deines Geräts.</p><p class="other"><a href="privacy.html#de">Datenschutzerklärung →</a> &nbsp; <a href="terms.html#de">Nutzungsbedingungen →</a> &nbsp; <a href="./#de">Über die App →</a></p></section>
@@ -31,27 +79,39 @@
 <section id="ja" lang="ja"><h1>Sumo Soccer — サポート</h1><h2>お問い合わせ</h2><p>ご質問、不具合、ご提案は <a href="mailto:martelotte@icloud.com">martelotte@icloud.com</a> までお送りください。通常、数日以内に返信します。</p><h2>遊び方</h2><p>ジョイスティックで力士を動かし、3 つのボタンを使います：ぶちかまし（長押しでため、離して突進）、腹打ち、ジャンプ。3 分間で相手より多くゴールを決めましょう。土俵の外に落ちた力士は数秒間プレーできません。</p><h2>オンラインで遊ぶ</h2><p>オンラインモードは Game Center を使います。iPhone の「設定」で Game Center にサインインし、ゲーム内で友だちを招待するか対戦相手を探してください。空いた枠はボットが埋めます。</p><h2>近くの iPhone と遊ぶ</h2><p>ローカルモードでは、iPhone 同士がインターネットや Wi-Fi なしで直接つながります。端末を近づけ、求められたらローカルネットワークへのアクセスを許可してください（設定 › プライバシーとセキュリティ › ローカルネットワーク）。</p><h2>ニックネームや写真が表示されない</h2><p>ゲームでは Game Center アカウントのニックネームと写真を使います。変更するには、iPhone の「設定」で Game Center を開いてください。</p><h2>言語</h2><p>ゲームはポルトガル語と英語に対応し、端末の言語設定に従います。</p><p class="other"><a href="privacy.html#ja">プライバシーポリシー →</a> &nbsp; <a href="terms.html#ja">利用規約 →</a> &nbsp; <a href="./#ja">アプリについて →</a></p></section>
 </main>
 <script>
-  // Mostra um idioma: o do link (#de), senão o do navegador, senão inglês.
+  // Mostra um idioma: o do link (#de), senão o último escolhido, senão o do navegador, senão inglês.
   document.body.classList.remove('nojs');
-  var langs = ["pt","en","de","fr","es","it","zh","ja"];
+  var names = { en: "English", pt: "Português", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", zh: "中文", ja: "日本語" };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
   function pick() {
     var h = location.hash.slice(1);
-    if (langs.indexOf(h) >= 0) return h;
+    if (names[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (names[s]) return s; } catch (e) {}
     var nav = (navigator.languages || [navigator.language || 'en']);
-    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (langs.indexOf(c) >= 0) return c; }
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (names[c]) return c; }
     return 'en';
   }
   function show() {
     var l = pick();
-    document.documentElement.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
     document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
-    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = names[l];
+    document.querySelector('.brand').setAttribute('href', '../#' + l);
     document.title = document.querySelector('section.on h1').textContent;
+    try { localStorage.setItem('lang', l); } catch (e) {}
     window.scrollTo(0, 0);
   }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function () { toggle(false); });
   window.addEventListener('hashchange', show);
   show();
-  setTimeout(function () { window.scrollTo(0, 0); }, 0); // o navegador pula para a âncora depois do carregamento
+  // O navegador pula para a âncora (#en) depois do carregamento; volta ao topo para o header aparecer.
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 </script>
 </body>
 </html>

@@ -5,23 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumo Soccer — Terms of Use</title>
 <style>
-  body { margin: 0; background: #151a33; color: #e0e0f0; font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  nav a { color: #c8d4f0; text-decoration: none; border: 2px solid #5a4a70; padding: 4px 10px; font-size: 14px; }
-  nav a.on { background: #2a6a48; border-color: #d8c8a8; color: #fff; }
-  h1 { color: #f0c040; font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
-  h2 { color: #f0c040; font-size: 18px; margin: 24px 0 4px; }
-  .date { color: #a8b0d0; font-size: 14px; margin-top: 0; }
-  ul { padding-left: 20px; } li { margin: 4px 0; }
-  p a, li a, .other a { color: #7af0a0; }
-  section { display: none; }
+  :root { --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #e6e6e6; --mute: #8c8c8c; --yellow: #ffd60a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", "PingFang SC", "Hiragino Sans", monospace; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: #000; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 22px 0; margin-bottom: 40px; border-bottom: 1px dashed var(--line); }
+  .brand { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; text-decoration: none; color: var(--fg); }
+  .brand span { color: var(--yellow); }
+  .brand:hover { color: var(--yellow); }
+  .brand:hover span { color: var(--fg); }
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.6); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li { margin: 0; padding: 0; }
+  .lang li::before { content: none; }
+  .lang li a { display: block; padding: 6px 14px; text-decoration: none; font-size: 13px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: #1e1e1e; }
+  .lang li a.on { color: var(--yellow); }
+  .lang li a.on::before { content: "> "; }
+  h1 { color: var(--fg); font-size: clamp(24px, 5vw, 34px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 700; }
+  h1::before { content: "> "; color: var(--yellow); }
+  h2 { color: var(--yellow); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 36px 0 8px; font-weight: 700; }
+  h2::before { content: "## "; color: var(--mute); }
+  .tag { color: var(--mute); font-size: 16px; margin: 0 0 8px; }
+  .date { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; }
+  .store { display: inline-block; line-height: 0; transition: transform .15s, opacity .15s; }
+  .store:hover { transform: translateY(-2px); opacity: .9; }
+  .store img { height: 44px; width: auto; display: block; }
+  .store img[src$=".png"] { height: 64px; margin: -10px -10px; }
+  b { color: #fff; }
+  ul { padding-left: 0; list-style: none; } li { margin: 6px 0; padding-left: 22px; position: relative; }
+  li::before { content: "-"; position: absolute; left: 4px; color: var(--yellow); }
+  a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #000; background: var(--yellow); text-decoration: none; }
+  .brand:hover, .lang a:hover, .store:hover { background: transparent; }
+  .other { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .other a { text-decoration: none; }
+  .fine { color: var(--mute); font-size: 12px; margin-top: 32px; }
+  section { display: none; scroll-margin-top: 120px; }
   section.on, .nojs section { display: block; margin-bottom: 48px; }
 </style>
 </head>
 <body class="nojs">
 <main>
-<nav><a href="#pt" data-l="pt">PORTUGUÊS</a><a href="#en" data-l="en">ENGLISH</a><a href="#de" data-l="de">DEUTSCH</a><a href="#fr" data-l="fr">FRANÇAIS</a><a href="#es" data-l="es">ESPAÑOL</a><a href="#it" data-l="it">ITALIANO</a><a href="#zh" data-l="zh">中文</a><a href="#ja" data-l="ja">日本語</a></nav>
+<header>
+  <a class="brand" href="../">Martelotte<span>.</span></a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+    <ul id="langMenu" role="menu">
+      <li><a href="#en" data-l="en">English</a></li>
+      <li><a href="#pt" data-l="pt">Português</a></li>
+      <li><a href="#de" data-l="de">Deutsch</a></li>
+      <li><a href="#fr" data-l="fr">Français</a></li>
+      <li><a href="#es" data-l="es">Español</a></li>
+      <li><a href="#it" data-l="it">Italiano</a></li>
+      <li><a href="#zh" data-l="zh">中文</a></li>
+      <li><a href="#ja" data-l="ja">日本語</a></li>
+    </ul>
+  </div>
+</header>
 <section id="pt" lang="pt"><h1>Sumo Soccer — Termos de Uso</h1><p class="date">Última atualização: 10 de dezembro de 2026</p><h2>Aceitação</h2><p>Ao baixar ou usar o Sumo Soccer, você concorda com estes termos. Eles complementam os termos da App Store, incluindo o Contrato de Licença de Usuário Final (EULA) padrão da Apple.</p><h2>Licença</h2><p>Você recebe uma licença pessoal, não exclusiva e intransferível para usar o Sumo Soccer em aparelhos Apple que você possui ou controla, conforme as regras de uso da App Store.</p><h2>Game Center e jogo online</h2><p>O jogo online depende do Game Center e da conexão com a internet, serviços fornecidos pela Apple e sujeitos aos termos dela. Não garantimos que o jogo online esteja sempre disponível.</p><h2>Conduta</h2><p>Jogue limpo e respeite os outros jogadores. Não use trapaças, falhas do jogo ou programas não autorizados para obter vantagem. Apelidos e fotos inadequados no Game Center podem ser denunciados à Apple.</p><h2>Compras e reembolso</h2><p>Qualquer pagamento relacionado ao app é feito pela App Store. Pedidos de reembolso são tratados pela Apple, conforme as regras dela.</p><h2>O que não é permitido</h2><p>Copiar, modificar, redistribuir, vender ou fazer engenharia reversa do app ou de suas partes (design, textos e código), exceto quando a lei permitir.</p><h2>Propriedade e marcas</h2><p>O app e seu conteúdo pertencem ao desenvolvedor do Sumo Soccer. Apple e Game Center são marcas da Apple Inc.</p><h2>Garantia e responsabilidade</h2><p>O app é oferecido &quot;no estado em que se encontra&quot;, sem garantias. Na medida permitida pela lei, o desenvolvedor não se responsabiliza por partidas interrompidas, falhas de conexão nem por danos decorrentes do uso do app. Nada aqui limita direitos que a lei do seu país garante ao consumidor.</p><h2>Alterações</h2><p>Estes termos podem mudar; a nova versão será publicada nesta página, com a data atualizada.</p><h2>Contato</h2><p>Dúvidas: martelotte@icloud.com</p><p class="other"><a href="privacy.html#pt">Política de Privacidade →</a></p></section>
 <section id="en" lang="en"><h1>Sumo Soccer — Terms of Use</h1><p class="date">Last updated: December 10, 2026</p><h2>Acceptance</h2><p>By downloading or using Sumo Soccer you agree to these terms. They complement the App Store terms, including Apple’s standard End User License Agreement (EULA).</p><h2>License</h2><p>You are granted a personal, non-exclusive, non-transferable license to use Sumo Soccer on Apple devices you own or control, as permitted by the App Store usage rules.</p><h2>Game Center and online play</h2><p>Online play depends on Game Center and an internet connection, services provided by Apple and subject to Apple’s terms. We do not guarantee that online play will always be available.</p><h2>Conduct</h2><p>Play fair and respect other players. Do not use cheats, game bugs or unauthorized software to gain an advantage. Inappropriate Game Center nicknames and photos can be reported to Apple.</p><h2>Purchases and refunds</h2><p>Any payment related to the app is made through the App Store. Refund requests are handled by Apple, under Apple’s rules.</p><h2>What is not allowed</h2><p>Copying, modifying, redistributing, selling or reverse engineering the app or any part of it (design, text and code), except where the law allows it.</p><h2>Ownership and trademarks</h2><p>The app and its content belong to the developer of Sumo Soccer. Apple and Game Center are trademarks of Apple Inc.</p><h2>Warranty and liability</h2><p>The app is provided “as is”, without warranties. To the extent permitted by law, the developer is not liable for interrupted matches, connection failures or damages arising from the use of the app. Nothing here limits consumer rights granted by the law of your country.</p><h2>Changes</h2><p>These terms may change; the new version will be published on this page, with an updated date.</p><h2>Contact</h2><p>Questions: martelotte@icloud.com</p><p class="other"><a href="privacy.html#en">Privacy Policy →</a></p></section>
 <section id="de" lang="de"><h1>Sumo Soccer — Nutzungsbedingungen</h1><p class="date">Zuletzt aktualisiert: 10. Dezember 2026</p><h2>Zustimmung</h2><p>Mit dem Herunterladen oder Verwenden von Sumo Soccer stimmst du diesen Bedingungen zu. Sie ergänzen die Bedingungen des App Store, einschließlich der Standard-Endbenutzer-Lizenzvereinbarung (EULA) von Apple.</p><h2>Lizenz</h2><p>Du erhältst eine persönliche, nicht exklusive und nicht übertragbare Lizenz, Sumo Soccer auf Apple-Geräten zu nutzen, die du besitzt oder kontrollierst, gemäß den Nutzungsregeln des App Store.</p><h2>Game Center und Onlinespiel</h2><p>Das Onlinespiel hängt von Game Center und einer Internetverbindung ab – Dienste von Apple, für die die Bedingungen von Apple gelten. Wir garantieren nicht, dass das Onlinespiel immer verfügbar ist.</p><h2>Verhalten</h2><p>Spiel fair und respektiere die anderen Spieler. Nutze keine Cheats, Spielfehler oder nicht autorisierte Programme, um dir einen Vorteil zu verschaffen. Unangemessene Game-Center-Spitznamen und -Fotos können an Apple gemeldet werden.</p><h2>Käufe und Erstattungen</h2><p>Zahlungen im Zusammenhang mit der App erfolgen über den App Store. Erstattungsanfragen bearbeitet Apple nach den eigenen Regeln.</p><h2>Was nicht erlaubt ist</h2><p>Die App oder Teile davon (Design, Texte und Code) zu kopieren, zu verändern, weiterzuverbreiten, zu verkaufen oder zurückzuentwickeln, soweit das Gesetz es nicht erlaubt.</p><h2>Eigentum und Marken</h2><p>Die App und ihre Inhalte gehören dem Entwickler von Sumo Soccer. Apple und Game Center sind Marken von Apple Inc.</p><h2>Gewährleistung und Haftung</h2><p>Die App wird „wie besehen“ und ohne Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, haftet der Entwickler nicht für abgebrochene Partien, Verbindungsfehler oder Schäden aus der Nutzung der App. Nichts hiervon schränkt die Verbraucherrechte nach dem Recht deines Landes ein.</p><h2>Änderungen</h2><p>Diese Bedingungen können sich ändern; die neue Fassung wird auf dieser Seite mit aktualisiertem Datum veröffentlicht.</p><h2>Kontakt</h2><p>Fragen: martelotte@icloud.com</p><p class="other"><a href="privacy.html#de">Datenschutzerklärung →</a></p></section>
@@ -32,27 +79,39 @@
 <section id="ja" lang="ja"><h1>Sumo Soccer — 利用規約</h1><p class="date">最終更新: 2026年12月10日</p><h2>同意</h2><p>Sumo Soccer をダウンロードまたは使用することで、本規約に同意したものとみなされます。本規約は、Apple の標準エンドユーザー使用許諾契約（EULA）を含む App Store の規約を補足するものです。</p><h2>ライセンス</h2><p>App Store の利用規則に従い、ご自身が所有または管理する Apple 製デバイスで Sumo Soccer を使用するための、個人的・非独占的・譲渡不可のライセンスが付与されます。</p><h2>Game Center とオンライン対戦</h2><p>オンライン対戦は Game Center とインターネット接続に依存し、これらは Apple が提供し Apple の規約が適用されるサービスです。オンライン対戦が常に利用できることは保証しません。</p><h2>プレイマナー</h2><p>フェアにプレイし、他のプレイヤーを尊重してください。チート、ゲームの不具合、許可されていないプログラムを使って有利になることは禁止です。不適切な Game Center のニックネームや写真は Apple に報告できます。</p><h2>購入と返金</h2><p>アプリに関する支払いはすべて App Store を通じて行われます。返金の申請は Apple の規定に従って Apple が対応します。</p><h2>禁止事項</h2><p>法律で認められる場合を除き、アプリまたはその一部（デザイン、テキスト、コード）の複製、改変、再配布、販売、リバースエンジニアリングを禁止します。</p><h2>権利と商標</h2><p>アプリとそのコンテンツは Sumo Soccer の開発者に帰属します。Apple と Game Center は Apple Inc. の商標です。</p><h2>保証と責任</h2><p>本アプリは「現状のまま」提供され、いかなる保証もありません。法律で認められる範囲で、開発者は試合の中断、接続の不具合、本アプリの使用により生じた損害について責任を負いません。本規約は、お住まいの国の法律で消費者に認められた権利を制限するものではありません。</p><h2>変更</h2><p>本規約は変更されることがあります。新しい版は更新日とともにこのページに掲載します。</p><h2>お問い合わせ</h2><p>ご質問：martelotte@icloud.com</p><p class="other"><a href="privacy.html#ja">プライバシーポリシー →</a></p></section>
 </main>
 <script>
-  // Mostra um idioma: o do link (#de), senão o do navegador, senão inglês.
+  // Mostra um idioma: o do link (#de), senão o último escolhido, senão o do navegador, senão inglês.
   document.body.classList.remove('nojs');
-  var langs = ["pt","en","de","fr","es","it","zh","ja"];
+  var names = { en: "English", pt: "Português", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", zh: "中文", ja: "日本語" };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
   function pick() {
     var h = location.hash.slice(1);
-    if (langs.indexOf(h) >= 0) return h;
+    if (names[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (names[s]) return s; } catch (e) {}
     var nav = (navigator.languages || [navigator.language || 'en']);
-    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (langs.indexOf(c) >= 0) return c; }
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (names[c]) return c; }
     return 'en';
   }
   function show() {
     var l = pick();
-    document.documentElement.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
     document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
-    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = names[l];
+    document.querySelector('.brand').setAttribute('href', '../#' + l);
     document.title = document.querySelector('section.on h1').textContent;
+    try { localStorage.setItem('lang', l); } catch (e) {}
     window.scrollTo(0, 0);
   }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function () { toggle(false); });
   window.addEventListener('hashchange', show);
   show();
-  setTimeout(function () { window.scrollTo(0, 0); }, 0); // o navegador pula para a âncora depois do carregamento
+  // O navegador pula para a âncora (#en) depois do carregamento; volta ao topo para o header aparecer.
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 </script>
 </body>
 </html>

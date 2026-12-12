@@ -6,26 +6,70 @@
 <title>Viking Run</title>
 <meta name="description" content="Viking Run — run, jump and take on enemies with your viking axe. Free for iPhone and Android.">
 <style>
-  body { margin: 0; background: #151a33; color: #e0e0f0; font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  nav a { color: #c8d4f0; text-decoration: none; border: 2px solid #5a4a70; padding: 4px 10px; font-size: 14px; }
-  nav a.on { background: #2a6a48; border-color: #d8c8a8; color: #fff; }
-  h1 { color: #f0c040; font-size: 32px; line-height: 1.2; margin: 0 0 4px; }
-  h2 { color: #f0c040; font-size: 18px; margin: 24px 0 4px; }
-  .tag { color: #a8b0d0; font-size: 18px; margin-top: 0; }
-  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
-  .store { display: inline-block; background: #2a6a48; border: 2px solid #d8c8a8; color: #fff; text-decoration: none; padding: 8px 16px; font-weight: 600; }
-  ul { padding-left: 20px; } li { margin: 4px 0; }
-  p a, li a, .other a { color: #7af0a0; }
-  .fine { color: #8890b0; font-size: 13px; margin-top: 32px; }
-  section { display: none; }
+  :root { --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #e6e6e6; --mute: #8c8c8c; --yellow: #ffd60a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", "PingFang SC", "Hiragino Sans", monospace; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: #000; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 22px 0; margin-bottom: 40px; border-bottom: 1px dashed var(--line); }
+  .brand { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; text-decoration: none; color: var(--fg); }
+  .brand span { color: var(--yellow); }
+  .brand:hover { color: var(--yellow); }
+  .brand:hover span { color: var(--fg); }
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.6); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li { margin: 0; padding: 0; }
+  .lang li::before { content: none; }
+  .lang li a { display: block; padding: 6px 14px; text-decoration: none; font-size: 13px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: #1e1e1e; }
+  .lang li a.on { color: var(--yellow); }
+  .lang li a.on::before { content: "> "; }
+  h1 { color: var(--fg); font-size: clamp(24px, 5vw, 34px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 700; }
+  h1::before { content: "> "; color: var(--yellow); }
+  h2 { color: var(--yellow); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 36px 0 8px; font-weight: 700; }
+  h2::before { content: "## "; color: var(--mute); }
+  .tag { color: var(--mute); font-size: 16px; margin: 0 0 8px; }
+  .date { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; }
+  .store { display: inline-block; line-height: 0; transition: transform .15s, opacity .15s; }
+  .store:hover { transform: translateY(-2px); opacity: .9; }
+  .store img { height: 44px; width: auto; display: block; }
+  .store img[src$=".png"] { height: 64px; margin: -10px -10px; }
+  b { color: #fff; }
+  ul { padding-left: 0; list-style: none; } li { margin: 6px 0; padding-left: 22px; position: relative; }
+  li::before { content: "-"; position: absolute; left: 4px; color: var(--yellow); }
+  a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #000; background: var(--yellow); text-decoration: none; }
+  .brand:hover, .lang a:hover, .store:hover { background: transparent; }
+  .other { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .other a { text-decoration: none; }
+  .fine { color: var(--mute); font-size: 12px; margin-top: 32px; }
+  section { display: none; scroll-margin-top: 120px; }
   section.on, .nojs section { display: block; margin-bottom: 48px; }
 </style>
 </head>
 <body class="nojs">
 <main>
-<nav><a href="#pt" data-l="pt">PORTUGUÊS</a><a href="#en" data-l="en">ENGLISH</a><a href="#de" data-l="de">DEUTSCH</a><a href="#fr" data-l="fr">FRANÇAIS</a><a href="#es" data-l="es">ESPAÑOL</a><a href="#it" data-l="it">ITALIANO</a><a href="#zh" data-l="zh">中文</a><a href="#ja" data-l="ja">日本語</a></nav>
+<header>
+  <a class="brand" href="../">Martelotte<span>.</span></a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+    <ul id="langMenu" role="menu">
+      <li><a href="#en" data-l="en">English</a></li>
+      <li><a href="#pt" data-l="pt">Português</a></li>
+      <li><a href="#de" data-l="de">Deutsch</a></li>
+      <li><a href="#fr" data-l="fr">Français</a></li>
+      <li><a href="#es" data-l="es">Español</a></li>
+      <li><a href="#it" data-l="it">Italiano</a></li>
+      <li><a href="#zh" data-l="zh">中文</a></li>
+      <li><a href="#ja" data-l="ja">日本語</a></li>
+    </ul>
+  </div>
+</header>
 <section id="pt" lang="pt"><h1>Viking Run</h1><p class="tag">Corra, pule e enfrente os inimigos com o seu machado de viking.</p><h2>Como jogar</h2><ul><li>◀ ▶ andam. ▲ pula (segure para pular mais alto).</li><li>Machado: toque para golpear; no ar, ele golpeia para baixo.</li><li>Segure e solte para arremessar o machado: ele volta para a sua mão.</li><li>Cair em cima de um inimigo também o derrota.</li></ul><h2>Recursos</h2><ul><li>Recorde, runas, melhorias e missões.</li><li>Funciona sem internet.</li><li>Vários idiomas: toque no botão 🌐 no menu inicial.</li><li>O jogo não coleta nenhum dado.</li></ul><p>Grátis para iPhone e Android, na App Store e no Google Play.</p><p class="other"><a href="support.html#pt">Suporte →</a> &nbsp; <a href="privacy.html#pt">Política de Privacidade →</a> &nbsp; <a href="terms.html#pt">Termos de Uso →</a></p></section>
 <section id="en" lang="en"><h1>Viking Run</h1><p class="tag">Run, jump and take on enemies with your viking axe.</p><h2>How to play</h2><ul><li>◀ ▶ move. ▲ jumps (hold to jump higher).</li><li>Axe: tap to strike; in the air, it strikes downward.</li><li>Hold and release to throw the axe: it comes back to your hand.</li><li>Landing on an enemy also defeats it.</li></ul><h2>Features</h2><ul><li>High score, runes, upgrades and missions.</li><li>Works without internet.</li><li>Several languages: tap the 🌐 button on the main menu.</li><li>The game collects no data.</li></ul><p>Free for iPhone and Android, on the App Store and Google Play.</p><p class="other"><a href="support.html#en">Support →</a> &nbsp; <a href="privacy.html#en">Privacy Policy →</a> &nbsp; <a href="terms.html#en">Terms of Use →</a></p></section>
 <section id="de" lang="de"><h1>Viking Run</h1><p class="tag">Lauf, spring und stell dich den Gegnern mit deiner Wikingeraxt.</p><h2>So wird gespielt</h2><ul><li>◀ ▶ laufen. ▲ springt (halten für höhere Sprünge).</li><li>Axt: tippen zum Zuschlagen; in der Luft schlägt sie nach unten.</li><li>Halten und loslassen, um die Axt zu werfen: Sie kehrt in deine Hand zurück.</li><li>Auf einem Gegner zu landen besiegt ihn ebenfalls.</li></ul><h2>Funktionen</h2><ul><li>Rekord, Runen, Upgrades und Missionen.</li><li>Funktioniert ohne Internet.</li><li>Mehrere Sprachen: Tippe im Hauptmenü auf 🌐.</li><li>Das Spiel erhebt keine Daten.</li></ul><p>Kostenlos für iPhone und Android, im App Store und bei Google Play.</p><p class="other"><a href="support.html#de">Support →</a> &nbsp; <a href="privacy.html#de">Datenschutzerklärung →</a> &nbsp; <a href="terms.html#de">Nutzungsbedingungen →</a></p></section>
@@ -36,27 +80,39 @@
 <section id="ja" lang="ja"><h1>Viking Run</h1><p class="tag">走って、跳んで、バイキングの斧で敵に立ち向かおう。</p><h2>遊び方</h2><ul><li>◀ ▶ で移動。▲ でジャンプ（長押しで高く跳べます）。</li><li>斧：タップで攻撃。空中では下向きに攻撃します。</li><li>長押しして離すと斧を投げられ、手元に戻ってきます。</li><li>敵の上に着地しても倒せます。</li></ul><h2>機能</h2><ul><li>ハイスコア、ルーン、アップグレード、ミッション。</li><li>インターネットなしで遊べます。</li><li>多言語対応：メインメニューの 🌐 ボタンをタップ。</li><li>本ゲームはデータを一切収集しません。</li></ul><p>iPhone・Android 向けに無料、App Store と Google Play で配信。</p><p class="other"><a href="support.html#ja">サポート →</a> &nbsp; <a href="privacy.html#ja">プライバシーポリシー →</a> &nbsp; <a href="terms.html#ja">利用規約 →</a></p></section>
 </main>
 <script>
-  // Mostra um idioma: o do link (#de), senão o do navegador, senão inglês.
+  // Mostra um idioma: o do link (#de), senão o último escolhido, senão o do navegador, senão inglês.
   document.body.classList.remove('nojs');
-  var langs = ["pt","en","de","fr","es","it","zh","ja"];
+  var names = { en: "English", pt: "Português", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", zh: "中文", ja: "日本語" };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
   function pick() {
     var h = location.hash.slice(1);
-    if (langs.indexOf(h) >= 0) return h;
+    if (names[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (names[s]) return s; } catch (e) {}
     var nav = (navigator.languages || [navigator.language || 'en']);
-    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (langs.indexOf(c) >= 0) return c; }
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (names[c]) return c; }
     return 'en';
   }
   function show() {
     var l = pick();
-    document.documentElement.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
     document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
-    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = names[l];
+    document.querySelector('.brand').setAttribute('href', '../#' + l);
     document.title = document.querySelector('section.on h1').textContent;
+    try { localStorage.setItem('lang', l); } catch (e) {}
     window.scrollTo(0, 0);
   }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function () { toggle(false); });
   window.addEventListener('hashchange', show);
   show();
-  setTimeout(function () { window.scrollTo(0, 0); }, 0); // o navegador pula para a âncora depois do carregamento
+  // O navegador pula para a âncora (#en) depois do carregamento; volta ao topo para o header aparecer.
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 </script>
 </body>
 </html>

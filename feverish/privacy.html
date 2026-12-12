@@ -5,23 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feverish — Privacy Policy</title>
 <style>
-  body { margin: 0; background: #151a33; color: #e0e0f0; font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  nav a { color: #c8d4f0; text-decoration: none; border: 2px solid #5a4a70; padding: 4px 10px; font-size: 14px; }
-  nav a.on { background: #2a6a48; border-color: #d8c8a8; color: #fff; }
-  h1 { color: #f0c040; font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
-  h2 { color: #f0c040; font-size: 18px; margin: 24px 0 4px; }
-  .date { color: #a8b0d0; font-size: 14px; margin-top: 0; }
-  ul { padding-left: 20px; } li { margin: 4px 0; }
-  p a, li a, .other a { color: #7af0a0; }
-  section { display: none; }
+  :root { --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #e6e6e6; --mute: #8c8c8c; --yellow: #ffd60a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", "PingFang SC", "Hiragino Sans", monospace; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: #000; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 22px 0; margin-bottom: 40px; border-bottom: 1px dashed var(--line); }
+  .brand { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; text-decoration: none; color: var(--fg); }
+  .brand span { color: var(--yellow); }
+  .brand:hover { color: var(--yellow); }
+  .brand:hover span { color: var(--fg); }
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.6); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li { margin: 0; padding: 0; }
+  .lang li::before { content: none; }
+  .lang li a { display: block; padding: 6px 14px; text-decoration: none; font-size: 13px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: #1e1e1e; }
+  .lang li a.on { color: var(--yellow); }
+  .lang li a.on::before { content: "> "; }
+  h1 { color: var(--fg); font-size: clamp(24px, 5vw, 34px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 700; }
+  h1::before { content: "> "; color: var(--yellow); }
+  h2 { color: var(--yellow); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 36px 0 8px; font-weight: 700; }
+  h2::before { content: "## "; color: var(--mute); }
+  .tag { color: var(--mute); font-size: 16px; margin: 0 0 8px; }
+  .date { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; }
+  .store { display: inline-block; line-height: 0; transition: transform .15s, opacity .15s; }
+  .store:hover { transform: translateY(-2px); opacity: .9; }
+  .store img { height: 44px; width: auto; display: block; }
+  .store img[src$=".png"] { height: 64px; margin: -10px -10px; }
+  b { color: #fff; }
+  ul { padding-left: 0; list-style: none; } li { margin: 6px 0; padding-left: 22px; position: relative; }
+  li::before { content: "-"; position: absolute; left: 4px; color: var(--yellow); }
+  a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #000; background: var(--yellow); text-decoration: none; }
+  .brand:hover, .lang a:hover, .store:hover { background: transparent; }
+  .other { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .other a { text-decoration: none; }
+  .fine { color: var(--mute); font-size: 12px; margin-top: 32px; }
+  section { display: none; scroll-margin-top: 120px; }
   section.on, .nojs section { display: block; margin-bottom: 48px; }
 </style>
 </head>
 <body class="nojs">
 <main>
-<nav><a href="#pt" data-l="pt">PORTUGUÊS</a><a href="#en" data-l="en">ENGLISH</a><a href="#de" data-l="de">DEUTSCH</a><a href="#fr" data-l="fr">FRANÇAIS</a><a href="#es" data-l="es">ESPAÑOL</a><a href="#it" data-l="it">ITALIANO</a><a href="#zh" data-l="zh">中文</a><a href="#ja" data-l="ja">日本語</a></nav>
+<header>
+  <a class="brand" href="../">Martelotte<span>.</span></a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+    <ul id="langMenu" role="menu">
+      <li><a href="#en" data-l="en">English</a></li>
+      <li><a href="#pt" data-l="pt">Português</a></li>
+      <li><a href="#de" data-l="de">Deutsch</a></li>
+      <li><a href="#fr" data-l="fr">Français</a></li>
+      <li><a href="#es" data-l="es">Español</a></li>
+      <li><a href="#it" data-l="it">Italiano</a></li>
+      <li><a href="#zh" data-l="zh">中文</a></li>
+      <li><a href="#ja" data-l="ja">日本語</a></li>
+    </ul>
+  </div>
+</header>
 <section id="pt" lang="pt"><h1>Feverish — Política de Privacidade</h1><p class="date">Última atualização: 9 de dezembro de 2026</p><h2>Resumo</h2><p>O Feverish foi feito para que os registros de saúde da sua família continuem só seus. Os dados ficam guardados no seu próprio iCloud, ligados à sua conta Apple. Nós, o desenvolvedor, não temos acesso a eles, e não os vendemos nem os usamos para publicidade.</p><h2>Iniciar Sessão com a Apple</h2><p>A entrada no app é feita com Iniciar Sessão com a Apple. A Apple fornece ao app um identificador anônimo, e você pode escolher ocultar seu e-mail. O app nunca recebe a senha da sua conta Apple.</p><h2>Dados que você registra</h2><p>Nomes das pessoas da família, temperaturas, medicamentos e doses, anotações e as datas e horários de cada registro. São informações de saúde, por isso sensíveis. Elas são guardadas no banco de dados privado do seu iCloud e sincronizadas entre os seus aparelhos. O armazenamento no iCloud segue a Política de Privacidade da Apple.</p><h2>Exportação e compartilhamento</h2><p>Os arquivos PDF e CSV são gerados no seu aparelho somente quando você pede. Você escolhe com quem compartilhá-los; depois de compartilhados, eles ficam fora do controle do app.</p><h2>Dados de outras pessoas e de crianças</h2><p>Você pode registrar dados de familiares, incluindo crianças. Faça isso apenas como responsável ou com o consentimento da pessoa. Nós não recebemos esses dados.</p><h2>Guardar e apagar</h2><p>Os dados ficam no seu iCloud até você apagá-los. Desinstalar o app não apaga os dados do iCloud. Você pode apagar registros no app, gerenciar os dados nos ajustes de armazenamento do iCloud e deixar de usar o Iniciar Sessão com a Apple nos ajustes da sua conta Apple.</p><h2>Segurança</h2><p>Os dados são protegidos pela infraestrutura do iCloud da Apple. Mantenha seu aparelho protegido por código e sua conta Apple segura.</p><h2>Alterações</h2><p>Se esta política mudar, a nova versão será publicada nesta página, com a data atualizada.</p><h2>Contato</h2><p>Dúvidas: martelotte@icloud.com</p><p class="other"><a href="terms.html#pt">Termos de Uso →</a></p></section>
 <section id="en" lang="en"><h1>Feverish — Privacy Policy</h1><p class="date">Last updated: December 9, 2026</p><h2>Summary</h2><p>Feverish is built so that your family’s health records stay yours. Data is stored in your own iCloud, linked to your Apple account. We, the developer, have no access to it, and we do not sell it or use it for advertising.</p><h2>Sign in with Apple</h2><p>You sign in with Sign in with Apple. Apple gives the app an anonymous identifier, and you can choose to hide your email address. The app never receives your Apple account password.</p><h2>Data you record</h2><p>Family members’ names, temperatures, medications and doses, notes, and the date and time of each entry. This is health information and therefore sensitive. It is stored in your private iCloud database and synced across your devices. iCloud storage is governed by Apple’s Privacy Policy.</p><h2>Export and sharing</h2><p>PDF and CSV files are created on your device only when you ask for them. You choose who to share them with; once shared, they are outside the app’s control.</p><h2>Other people’s and children’s data</h2><p>You may record data about family members, including children. Do so only as their parent or guardian or with their consent. We do not receive this data.</p><h2>Retention and deletion</h2><p>Data stays in your iCloud until you delete it. Uninstalling the app does not delete your iCloud data. You can delete records in the app, manage the data in your iCloud storage settings, and stop using Sign in with Apple in your Apple account settings.</p><h2>Security</h2><p>Data is protected by Apple’s iCloud infrastructure. Keep your device protected with a passcode and your Apple account secure.</p><h2>Changes</h2><p>If this policy changes, the new version will be published on this page, with an updated date.</p><h2>Contact</h2><p>Questions: martelotte@icloud.com</p><p class="other"><a href="terms.html#en">Terms of Use →</a></p></section>
 <section id="de" lang="de"><h1>Feverish — Datenschutzerklärung</h1><p class="date">Zuletzt aktualisiert: 9. Dezember 2026</p><h2>Zusammenfassung</h2><p>Feverish ist so gebaut, dass die Gesundheitsdaten deiner Familie dir gehören. Die Daten werden in deinem eigenen iCloud gespeichert, verknüpft mit deinem Apple-Account. Wir als Entwickler haben keinen Zugriff darauf, verkaufen sie nicht und nutzen sie nicht für Werbung.</p><h2>Mit Apple anmelden</h2><p>Die Anmeldung erfolgt über „Mit Apple anmelden“. Apple gibt der App eine anonyme Kennung, und du kannst deine E-Mail-Adresse verbergen. Die App erhält nie das Passwort deines Apple-Accounts.</p><h2>Daten, die du erfasst</h2><p>Namen der Familienmitglieder, Temperaturen, Medikamente und Dosierungen, Notizen sowie Datum und Uhrzeit jedes Eintrags. Das sind Gesundheitsdaten und damit sensibel. Sie werden in deiner privaten iCloud-Datenbank gespeichert und zwischen deinen Geräten synchronisiert. Für die Speicherung in iCloud gilt die Datenschutzrichtlinie von Apple.</p><h2>Export und Teilen</h2><p>PDF- und CSV-Dateien werden nur auf deinem Gerät erstellt, wenn du es möchtest. Du entscheidest, mit wem du sie teilst; danach liegen sie außerhalb der Kontrolle der App.</p><h2>Daten anderer Personen und von Kindern</h2><p>Du kannst Daten von Familienmitgliedern erfassen, auch von Kindern. Tu dies nur als Elternteil bzw. Sorgeberechtigter oder mit deren Einwilligung. Wir erhalten diese Daten nicht.</p><h2>Speicherdauer und Löschung</h2><p>Die Daten bleiben in deinem iCloud, bis du sie löschst. Das Deinstallieren der App löscht die iCloud-Daten nicht. Du kannst Einträge in der App löschen, die Daten in den iCloud-Speichereinstellungen verwalten und „Mit Apple anmelden“ in den Einstellungen deines Apple-Accounts beenden.</p><h2>Sicherheit</h2><p>Die Daten sind durch die iCloud-Infrastruktur von Apple geschützt. Sichere dein Gerät mit einem Code und halte deinen Apple-Account geschützt.</p><h2>Änderungen</h2><p>Wenn sich diese Erklärung ändert, wird die neue Fassung auf dieser Seite mit aktualisiertem Datum veröffentlicht.</p><h2>Kontakt</h2><p>Fragen: martelotte@icloud.com</p><p class="other"><a href="terms.html#de">Nutzungsbedingungen →</a></p></section>
@@ -32,27 +79,39 @@
 <section id="ja" lang="ja"><h1>Feverish — プライバシーポリシー</h1><p class="date">最終更新: 2026年12月9日</p><h2>概要</h2><p>Feverish は、ご家族の健康記録があなたのものであり続けるように作られています。データはあなた自身の iCloud に、Apple アカウントにひも付けて保存されます。開発者である私たちはデータにアクセスできず、販売したり広告に利用したりすることもありません。</p><h2>Apple でサインイン</h2><p>サインインには「Apple でサインイン」を使用します。Apple はアプリに匿名の識別子を提供し、メールアドレスを非公開にすることもできます。アプリが Apple アカウントのパスワードを受け取ることはありません。</p><h2>記録するデータ</h2><p>家族の名前、体温、薬と用量、メモ、各記録の日時です。これらは健康に関する情報であり、機微なデータです。あなたの iCloud のプライベートデータベースに保存され、お使いのデバイス間で同期されます。iCloud での保存には Apple のプライバシーポリシーが適用されます。</p><h2>書き出しと共有</h2><p>PDF と CSV ファイルは、あなたが求めたときにのみ端末上で作成されます。共有先はあなたが選び、共有後のファイルはアプリの管理外となります。</p><h2>他の人や子どものデータ</h2><p>お子さまを含むご家族のデータを記録できます。保護者として、または本人の同意を得たうえでのみ記録してください。私たちがこのデータを受け取ることはありません。</p><h2>保存と削除</h2><p>データは削除するまで iCloud に残ります。アプリを削除しても iCloud のデータは消えません。記録はアプリ内で削除でき、データは iCloud ストレージ設定で管理でき、「Apple でサインイン」の使用は Apple アカウントの設定で停止できます。</p><h2>セキュリティ</h2><p>データは Apple の iCloud 基盤によって保護されます。端末にはパスコードを設定し、Apple アカウントを安全に保ってください。</p><h2>変更</h2><p>本ポリシーを変更した場合は、更新日とともに新しい版をこのページに掲載します。</p><h2>お問い合わせ</h2><p>ご質問：martelotte@icloud.com</p><p class="other"><a href="terms.html#ja">利用規約 →</a></p></section>
 </main>
 <script>
-  // Mostra um idioma: o do link (#de), senão o do navegador, senão inglês.
+  // Mostra um idioma: o do link (#de), senão o último escolhido, senão o do navegador, senão inglês.
   document.body.classList.remove('nojs');
-  var langs = ["pt","en","de","fr","es","it","zh","ja"];
+  var names = { en: "English", pt: "Português", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", zh: "中文", ja: "日本語" };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
   function pick() {
     var h = location.hash.slice(1);
-    if (langs.indexOf(h) >= 0) return h;
+    if (names[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (names[s]) return s; } catch (e) {}
     var nav = (navigator.languages || [navigator.language || 'en']);
-    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (langs.indexOf(c) >= 0) return c; }
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (names[c]) return c; }
     return 'en';
   }
   function show() {
     var l = pick();
-    document.documentElement.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
     document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
-    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = names[l];
+    document.querySelector('.brand').setAttribute('href', '../#' + l);
     document.title = document.querySelector('section.on h1').textContent;
+    try { localStorage.setItem('lang', l); } catch (e) {}
     window.scrollTo(0, 0);
   }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function () { toggle(false); });
   window.addEventListener('hashchange', show);
   show();
-  setTimeout(function () { window.scrollTo(0, 0); }, 0); // o navegador pula para a âncora depois do carregamento
+  // O navegador pula para a âncora (#en) depois do carregamento; volta ao topo para o header aparecer.
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 </script>
 </body>
 </html>
