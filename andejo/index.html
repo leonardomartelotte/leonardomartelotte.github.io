@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andejo</title>
+<meta name="description" content="Andejo — turn the list of places you want to see into ready-made walking days, and explore each city on foot, at your own pace.">
+<style>
+  :root { --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #e6e6e6; --mute: #8c8c8c; --yellow: #ffd60a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", "PingFang SC", "Hiragino Sans", monospace; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: #000; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 22px 0; margin-bottom: 40px; border-bottom: 1px dashed var(--line); }
+  .brand { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; text-decoration: none; color: var(--fg); }
+  .brand span { color: var(--yellow); }
+  .brand:hover { color: var(--yellow); }
+  .brand:hover span { color: var(--fg); }
+  .lang { position: relative; }
+  .lang button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .lang ul { display: none; position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); min-width: 170px; box-shadow: 0 12px 32px rgba(0,0,0,.6); z-index: 10; }
+  .lang ul.open { display: block; }
+  .lang li { margin: 0; padding: 0; }
+  .lang li::before { content: none; }
+  .lang li a { display: block; padding: 6px 14px; text-decoration: none; font-size: 13px; color: var(--mute); }
+  .lang li a:hover { color: var(--fg); background: #1e1e1e; }
+  .lang li a.on { color: var(--yellow); }
+  .lang li a.on::before { content: "> "; }
+  h1 { color: var(--fg); font-size: clamp(24px, 5vw, 34px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 700; }
+  h1::before { content: "> "; color: var(--yellow); }
+  h2 { color: var(--yellow); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin: 36px 0 8px; font-weight: 700; }
+  h2::before { content: "## "; color: var(--mute); }
+  .tag { color: var(--mute); font-size: 16px; margin: 0 0 8px; }
+  .date { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; }
+  .store { display: inline-block; line-height: 0; transition: transform .15s, opacity .15s; }
+  .store:hover { transform: translateY(-2px); opacity: .9; }
+  .store img { height: 44px; width: auto; display: block; }
+  .store img[src$=".png"] { height: 64px; margin: -10px -10px; }
+  b { color: #fff; }
+  ul { padding-left: 0; list-style: none; } li { margin: 6px 0; padding-left: 22px; position: relative; }
+  li::before { content: "-"; position: absolute; left: 4px; color: var(--yellow); }
+  a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #000; background: var(--yellow); text-decoration: none; }
+  .brand:hover, .lang a:hover, .store:hover { background: transparent; }
+  .other { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .other a { text-decoration: none; }
+  .fine { color: var(--mute); font-size: 12px; margin-top: 32px; }
+  section { display: none; scroll-margin-top: 120px; }
+  section.on, .nojs section { display: block; margin-bottom: 48px; }
+</style>
+</head>
+<body class="nojs">
+<main>
+<header>
+  <a class="brand" href="../">Martelotte<span>.</span></a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langName">English</span> ▾</button>
+    <ul id="langMenu" role="menu">
+      <li><a href="#en" data-l="en">English</a></li>
+      <li><a href="#pt" data-l="pt">Português</a></li>
+      <li><a href="#de" data-l="de">Deutsch</a></li>
+      <li><a href="#fr" data-l="fr">Français</a></li>
+      <li><a href="#es" data-l="es">Español</a></li>
+      <li><a href="#it" data-l="it">Italiano</a></li>
+      <li><a href="#zh" data-l="zh">中文</a></li>
+      <li><a href="#ja" data-l="ja">日本語</a></li>
+    </ul>
+  </div>
+</header>
+<section id="pt" lang="pt"><h1>Andejo</h1><p class="tag">Transforme a lista de lugares que você quer conhecer em dias de passeio prontos, para explorar cada cidade a pé, no seu ritmo.</p><h2>Prepare a viagem em minutos</h2><ul><li>Escolha a cidade e as datas. O Andejo já sugere as 20 atrações mais populares, com base na Apple Intelligence e no Wikidata.</li><li>Inclua museus, praças, mirantes e restaurantes, ou cole uma lista pronta.</li><li>A Apple Intelligence organiza os dias no próprio iPhone: lugares próximos ficam juntos, com horário de chegada e tempo de visita.</li></ul><h2>Caminhe com confiança</h2><ul><li>Rotas a pé entre as paradas, com distância e tempo.</li><li>Transporte público quando a caminhada é longa: linhas, paradas e horários.</li><li>Previsão do tempo de cada dia e aviso quando o roteiro foi feito antes da previsão.</li><li>Horários de funcionamento e link para comprar ingressos no site oficial.</li><li>Sugestões de onde almoçar perto do caminho.</li></ul><h2>Durante o passeio</h2><ul><li>Avisos na hora de sair para a próxima parada.</li><li>A próxima parada na Tela Bloqueada e na Dynamic Island.</li><li>O Apple Watch mostra o caminho, passo a passo.</li><li>Pergunte à Siri qual é a próxima parada.</li><li>Widgets com a contagem regressiva e o roteiro do dia.</li></ul><h2>Depois da viagem</h2><ul><li>Um diário feito com as fotos tiradas em cada parada. As fotos não saem do seu iPhone.</li></ul><h2>Compartilhe</h2><ul><li>Suas viagens ficam no seu iCloud, em todos os seus dispositivos.</li><li>Convide quem viaja com você para ver e editar o mesmo roteiro.</li></ul><p>Para iPhone e Apple Watch, na App Store.</p><p class="other"><a href="support.html#pt">Suporte →</a> &nbsp; <a href="privacy.html#pt">Política de Privacidade →</a> &nbsp; <a href="terms.html#pt">Termos de Uso →</a></p><p class="fine">Os recursos da Apple Intelligence precisam de um dispositivo compatível; sem ela, o roteiro é organizado pela proximidade dos lugares. Horários, transportes e previsões podem mudar: confirme no local.</p></section>
+<section id="en" lang="en"><h1>Andejo</h1><p class="tag">Turn the list of places you want to see into ready-made days out, and explore each city on foot, at your own pace.</p><h2>Plan your trip in minutes</h2><ul><li>Pick the city and your dates. Andejo right away suggests the 20 most popular attractions, based on Apple Intelligence and Wikidata.</li><li>Add museums, squares, viewpoints and restaurants, or paste a ready-made list.</li><li>Apple Intelligence organizes the days on your iPhone itself: nearby places stay together, with arrival times and visit durations.</li></ul><h2>Walk with confidence</h2><ul><li>Walking routes between stops, with distance and time.</li><li>Public transport when the walk is long: lines, stops and times.</li><li>Weather forecast for each day, and a notice when the itinerary was made before the forecast was available.</li><li>Opening hours and a link to buy tickets on the official website.</li><li>Suggestions for where to have lunch along the way.</li></ul><h2>During the walk</h2><ul><li>Reminders when it’s time to leave for the next stop.</li><li>The next stop on the Lock Screen and in the Dynamic Island.</li><li>Apple Watch shows you the way, step by step.</li><li>Ask Siri what the next stop is.</li><li>Widgets with the countdown and the day’s itinerary.</li></ul><h2>After the trip</h2><ul><li>A journal made from the photos you took at each stop. The photos never leave your iPhone.</li></ul><h2>Share</h2><ul><li>Your trips are stored in your iCloud, on all your devices.</li><li>Invite the people you travel with to view and edit the same itinerary.</li></ul><p>For iPhone and Apple Watch, on the App Store.</p><p class="other"><a href="support.html#en">Support →</a> &nbsp; <a href="privacy.html#en">Privacy Policy →</a> &nbsp; <a href="terms.html#en">Terms of Use →</a></p><p class="fine">Apple Intelligence features require a compatible device; without it, the itinerary is organized by how close the places are to each other. Opening hours, timetables and forecasts can change: check them on site.</p></section>
+<section id="de" lang="de"><h1>Andejo</h1><p class="tag">Mach aus deiner Liste mit Orten, die du sehen willst, fertige Ausflugstage und erkunde jede Stadt zu Fuß, in deinem Tempo.</p><h2>Reise in Minuten planen</h2><ul><li>Wähle die Stadt und die Daten. Andejo schlägt sofort die 20 beliebtesten Sehenswürdigkeiten vor, auf Basis von Apple Intelligence und Wikidata.</li><li>Füge Museen, Plätze, Aussichtspunkte und Restaurants hinzu oder füge eine fertige Liste ein.</li><li>Apple Intelligence plant die Tage direkt auf dem iPhone: Orte in der Nähe bleiben zusammen, mit Ankunftszeiten und Besuchsdauer.</li></ul><h2>Sicher unterwegs</h2><ul><li>Fußwege zwischen den Stopps, mit Entfernung und Zeit.</li><li>Öffentliche Verkehrsmittel, wenn der Weg lang ist: Linien, Haltestellen und Abfahrtszeiten.</li><li>Wettervorhersage für jeden Tag und ein Hinweis, wenn der Plan vor der Vorhersage erstellt wurde.</li><li>Öffnungszeiten und ein Link zum Ticketkauf auf der offiziellen Website.</li><li>Vorschläge, wo du unterwegs zu Mittag essen kannst.</li></ul><h2>Während des Ausflugs</h2><ul><li>Erinnerungen, wenn es Zeit ist, zum nächsten Stopp aufzubrechen.</li><li>Der nächste Stopp auf dem Sperrbildschirm und in der Dynamic Island.</li><li>Die Apple Watch zeigt dir den Weg, Schritt für Schritt.</li><li>Frag Siri nach dem nächsten Stopp.</li><li>Widgets mit Countdown und dem Tagesplan.</li></ul><h2>Nach der Reise</h2><ul><li>Ein Tagebuch aus den Fotos, die du an jedem Stopp gemacht hast. Die Fotos verlassen dein iPhone nicht.</li></ul><h2>Teilen</h2><ul><li>Deine Reisen liegen in deiner iCloud, auf all deinen Geräten.</li><li>Lade deine Mitreisenden ein, denselben Plan zu sehen und zu bearbeiten.</li></ul><p>Für iPhone und Apple Watch, im App Store.</p><p class="other"><a href="support.html#de">Support →</a> &nbsp; <a href="privacy.html#de">Datenschutzerklärung →</a> &nbsp; <a href="terms.html#de">Nutzungsbedingungen →</a></p><p class="fine">Apple Intelligence-Funktionen erfordern ein kompatibles Gerät; ohne sie wird der Plan nach der Nähe der Orte zueinander erstellt. Öffnungszeiten, Fahrpläne und Vorhersagen können sich ändern: Prüfe sie vor Ort.</p></section>
+<section id="fr" lang="fr"><h1>Andejo</h1><p class="tag">Transformez la liste des lieux que vous voulez découvrir en journées de visite prêtes à l’emploi, pour explorer chaque ville à pied, à votre rythme.</p><h2>Préparez votre voyage en quelques minutes</h2><ul><li>Choisissez la ville et les dates. Andejo propose aussitôt les 20 attractions les plus populaires, grâce à Apple Intelligence et à Wikidata.</li><li>Ajoutez musées, places, belvédères et restaurants, ou collez une liste toute prête.</li><li>Apple Intelligence organise les journées directement sur l’iPhone : les lieux proches restent ensemble, avec heures d’arrivée et durée de visite.</li></ul><h2>Marchez en toute confiance</h2><ul><li>Itinéraires à pied entre les étapes, avec distance et durée.</li><li>Transports en commun quand la marche est longue : lignes, arrêts et horaires.</li><li>Météo de chaque journée et alerte quand l’itinéraire a été créé avant la prévision.</li><li>Horaires d’ouverture et lien pour acheter des billets sur le site officiel.</li><li>Suggestions pour déjeuner près de votre parcours.</li></ul><h2>Pendant la balade</h2><ul><li>Rappels quand il est temps de partir vers l’étape suivante.</li><li>L’étape suivante sur l’écran verrouillé et dans la Dynamic Island.</li><li>L’Apple Watch vous guide, pas à pas.</li><li>Demandez à Siri quelle est l’étape suivante.</li><li>Widgets avec le compte à rebours et l’itinéraire du jour.</li></ul><h2>Après le voyage</h2><ul><li>Un journal créé à partir des photos prises à chaque étape. Les photos ne quittent pas votre iPhone.</li></ul><h2>Partagez</h2><ul><li>Vos voyages sont stockés dans votre iCloud, sur tous vos appareils.</li><li>Invitez vos compagnons de voyage à consulter et modifier le même itinéraire.</li></ul><p>Pour iPhone et Apple Watch, sur l’App Store.</p><p class="other"><a href="support.html#fr">Assistance →</a> &nbsp; <a href="privacy.html#fr">Politique de confidentialité →</a> &nbsp; <a href="terms.html#fr">Conditions d’utilisation →</a></p><p class="fine">Les fonctionnalités Apple Intelligence nécessitent un appareil compatible ; sans elle, l’itinéraire est organisé selon la proximité des lieux. Les horaires, les transports et les prévisions peuvent changer : vérifiez-les sur place.</p></section>
+<section id="es" lang="es"><h1>Andejo</h1><p class="tag">Convierte la lista de lugares que quieres conocer en días de paseo listos, para recorrer cada ciudad a pie, a tu ritmo.</p><h2>Prepara el viaje en minutos</h2><ul><li>Elige la ciudad y las fechas. Andejo sugiere enseguida las 20 atracciones más populares, a partir de Apple Intelligence y Wikidata.</li><li>Añade museos, plazas, miradores y restaurantes, o pega una lista ya hecha.</li><li>Apple Intelligence organiza los días en el propio iPhone: los lugares cercanos van juntos, con hora de llegada y tiempo de visita.</li></ul><h2>Camina con confianza</h2><ul><li>Rutas a pie entre las paradas, con distancia y tiempo.</li><li>Transporte público cuando la caminata es larga: líneas, paradas y horarios.</li><li>Previsión del tiempo de cada día y aviso cuando el itinerario se hizo antes de la previsión.</li><li>Horarios de apertura y enlace para comprar entradas en la web oficial.</li><li>Sugerencias de dónde comer cerca del camino.</li></ul><h2>Durante el paseo</h2><ul><li>Avisos cuando llega la hora de salir hacia la siguiente parada.</li><li>La siguiente parada en la pantalla bloqueada y en la Dynamic Island.</li><li>El Apple Watch te indica el camino, paso a paso.</li><li>Pregúntale a Siri cuál es la siguiente parada.</li><li>Widgets con la cuenta atrás y el itinerario del día.</li></ul><h2>Después del viaje</h2><ul><li>Un diario hecho con las fotos que tomaste en cada parada. Las fotos no salen de tu iPhone.</li></ul><h2>Comparte</h2><ul><li>Tus viajes se guardan en tu iCloud, en todos tus dispositivos.</li><li>Invita a quienes viajan contigo a ver y editar el mismo itinerario.</li></ul><p>Para iPhone y Apple Watch, en el App Store.</p><p class="other"><a href="support.html#es">Soporte →</a> &nbsp; <a href="privacy.html#es">Política de privacidad →</a> &nbsp; <a href="terms.html#es">Términos de uso →</a></p><p class="fine">Las funciones de Apple Intelligence requieren un dispositivo compatible; sin ella, el itinerario se organiza según la cercanía de los lugares. Los horarios, el transporte y las previsiones pueden cambiar: compruébalos en el lugar.</p></section>
+<section id="it" lang="it"><h1>Andejo</h1><p class="tag">Trasforma l’elenco dei luoghi che vuoi visitare in giornate di passeggiata già pronte, per esplorare ogni città a piedi, con i tuoi tempi.</p><h2>Prepara il viaggio in pochi minuti</h2><ul><li>Scegli la città e le date. Andejo suggerisce subito le 20 attrazioni più popolari, grazie ad Apple Intelligence e Wikidata.</li><li>Aggiungi musei, piazze, belvedere e ristoranti, oppure incolla un elenco già pronto.</li><li>Apple Intelligence organizza le giornate direttamente sull’iPhone: i luoghi vicini restano insieme, con orario di arrivo e durata della visita.</li></ul><h2>Cammina in tranquillità</h2><ul><li>Percorsi a piedi tra le tappe, con distanza e tempo.</li><li>Trasporti pubblici quando la camminata è lunga: linee, fermate e orari.</li><li>Previsioni meteo di ogni giorno e avviso quando l’itinerario è stato creato prima della previsione.</li><li>Orari di apertura e link per acquistare i biglietti sul sito ufficiale.</li><li>Suggerimenti su dove pranzare lungo il percorso.</li></ul><h2>Durante la passeggiata</h2><ul><li>Promemoria quando è ora di partire per la tappa successiva.</li><li>La tappa successiva nella schermata di blocco e nella Dynamic Island.</li><li>L’Apple Watch ti indica la strada, passo dopo passo.</li><li>Chiedi a Siri qual è la prossima tappa.</li><li>Widget con il conto alla rovescia e l’itinerario del giorno.</li></ul><h2>Dopo il viaggio</h2><ul><li>Un diario creato con le foto scattate a ogni tappa. Le foto non lasciano il tuo iPhone.</li></ul><h2>Condividi</h2><ul><li>I tuoi viaggi restano nel tuo iCloud, su tutti i tuoi dispositivi.</li><li>Invita chi viaggia con te a vedere e modificare lo stesso itinerario.</li></ul><p>Per iPhone e Apple Watch, su App Store.</p><p class="other"><a href="support.html#it">Assistenza →</a> &nbsp; <a href="privacy.html#it">Informativa sulla privacy →</a> &nbsp; <a href="terms.html#it">Termini di utilizzo →</a></p><p class="fine">Le funzioni di Apple Intelligence richiedono un dispositivo compatibile; senza, l’itinerario viene organizzato in base alla vicinanza dei luoghi. Orari, trasporti e previsioni possono cambiare: verificali sul posto.</p></section>
+<section id="zh" lang="zh-Hans"><h1>Andejo</h1><p class="tag">把想去的地方清单变成安排好的游玩日程，按自己的节奏步行探索每座城市。</p><h2>几分钟规划好旅程</h2><ul><li>选择城市和日期，Andejo 会立即根据 Apple 智能和 Wikidata 推荐 20 个最热门的景点。</li><li>添加博物馆、广场、观景台和餐厅，或粘贴现成的清单。</li><li>Apple 智能直接在 iPhone 上安排每一天：相近的地点排在一起，并给出到达时间和游览时长。</li></ul><h2>安心步行</h2><ul><li>各站之间的步行路线，附距离和时间。</li><li>步行太远时提供公共交通：线路、站点和时刻。</li><li>每天的天气预报；如果行程是在预报发布前制定的，会提醒你。</li><li>开放时间，以及前往官方网站购票的链接。</li><li>沿途午餐地点推荐。</li></ul><h2>游玩途中</h2><ul><li>该出发前往下一站时提醒你。</li><li>在锁定屏幕和灵动岛上显示下一站。</li><li>Apple Watch 逐步为你指路。</li><li>问 Siri 下一站是哪里。</li><li>显示倒计时和当日行程的小组件。</li></ul><h2>旅行之后</h2><ul><li>用你在每一站拍的照片生成旅行日记。照片不会离开你的 iPhone。</li></ul><h2>共享</h2><ul><li>你的旅行保存在你的 iCloud 中，在你所有的设备上同步。</li><li>邀请同行的人查看和编辑同一份行程。</li></ul><p>适用于 iPhone 和 Apple Watch，可在 App Store 下载。</p><p class="other"><a href="support.html#zh">支持 →</a> &nbsp; <a href="privacy.html#zh">隐私政策 →</a> &nbsp; <a href="terms.html#zh">使用条款 →</a></p><p class="fine">Apple 智能功能需要兼容的设备；没有 Apple 智能时，行程会按地点之间的远近来安排。开放时间、交通时刻和天气预报可能会变化，请以现场信息为准。</p></section>
+<section id="ja" lang="ja"><h1>Andejo</h1><p class="tag">行きたい場所のリストを、すぐに出かけられる 1 日ごとの散策プランに。どの街も自分のペースで歩いて巡れます。</p><h2>旅の準備は数分で</h2><ul><li>都市と日程を選ぶと、Andejo が Apple Intelligence と Wikidata をもとに人気の観光スポット 20 か所をすぐに提案します。</li><li>美術館、広場、展望スポット、レストランを追加したり、作成済みのリストを貼り付けたりできます。</li><li>Apple Intelligence が iPhone 上で日程を組み立てます。近い場所はまとめられ、到着時刻と滞在時間も表示されます。</li></ul><h2>安心して歩ける</h2><ul><li>スポット間の徒歩ルートを、距離と所要時間つきで表示。</li><li>歩くには遠いときは公共交通機関：路線、停留所、時刻。</li><li>日ごとの天気予報。予報が出る前に作ったプランにはお知らせを表示。</li><li>営業時間と、公式サイトでチケットを購入するためのリンク。</li><li>ルート沿いのランチスポットの提案。</li></ul><h2>散策中も</h2><ul><li>次のスポットへ出発する時間になるとお知らせ。</li><li>次のスポットをロック画面と Dynamic Island に表示。</li><li>Apple Watch がステップごとに道案内。</li><li>Siri に次のスポットを尋ねられます。</li><li>カウントダウンとその日のプランを表示するウィジェット。</li></ul><h2>旅のあとに</h2><ul><li>各スポットで撮った写真から旅の日記を作成。写真が iPhone の外に出ることはありません。</li></ul><h2>共有</h2><ul><li>旅行は iCloud に保存され、すべてのデバイスで使えます。</li><li>一緒に旅する人を招待して、同じプランを見たり編集したりできます。</li></ul><p>iPhone と Apple Watch 向け、App Store で配信。</p><p class="other"><a href="support.html#ja">サポート →</a> &nbsp; <a href="privacy.html#ja">プライバシーポリシー →</a> &nbsp; <a href="terms.html#ja">利用規約 →</a></p><p class="fine">Apple Intelligence の機能には対応デバイスが必要です。Apple Intelligence がない場合は、場所どうしの近さをもとにプランを組み立てます。営業時間、時刻表、予報は変わることがあるため、現地でご確認ください。</p></section>
+</main>
+<script>
+  // Mostra um idioma: o do link (#de), senão o último escolhido, senão o do navegador, senão inglês.
+  document.body.classList.remove('nojs');
+  var names = { en: "English", pt: "Português", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", zh: "中文", ja: "日本語" };
+  var btn = document.getElementById('langBtn'), menu = document.getElementById('langMenu');
+  function pick() {
+    var h = location.hash.slice(1);
+    if (names[h]) return h;
+    try { var s = localStorage.getItem('lang'); if (names[s]) return s; } catch (e) {}
+    var nav = (navigator.languages || [navigator.language || 'en']);
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (names[c]) return c; }
+    return 'en';
+  }
+  function show() {
+    var l = pick();
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+    document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
+    document.querySelectorAll('#langMenu a').forEach(function (a) { a.classList.toggle('on', a.dataset.l === l); });
+    document.getElementById('langName').textContent = names[l];
+    document.querySelector('.brand').setAttribute('href', '../#' + l);
+    document.title = document.querySelector('section.on h1').textContent;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  function toggle(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  menu.addEventListener('click', function () { toggle(false); });
+  window.addEventListener('hashchange', show);
+  show();
+  // O navegador pula para a âncora (#en) depois do carregamento; volta ao topo para o header aparecer.
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+</script>
+</body>
+</html>
